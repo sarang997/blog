@@ -25,13 +25,18 @@ export function ResearchFeature({ detailed = false }: { detailed?: boolean }) {
               subsets and ESC-50.
             </p>
             <p>
-              Evaluation included accuracy, macro and weighted F1, bootstrap
-              confidence intervals, paired McNemar tests and inference time.
-              ResNet18 gave comparable or better validation results with lower
-              inference cost under these conditions.
+              In the experiment with 30 bird species, ResNet18 reached 81.41%
+              validation accuracy and ResNet50 reached 80.86%. The smaller model
+              ran inference about 3.4 times faster in my measurements.
             </p>
             <p>
-              The study used one split and seed. The ESC-50 experiment was
+              I used bootstrap confidence intervals and paired McNemar tests to
+              check how much weight to give the accuracy differences. Only the
+              comparison with 50 species was statistically significant.
+            </p>
+            <p>
+              I used one split and seed per experiment. I used the same validation
+              set to select the best checkpoint and report its accuracy. The ESC-50 experiment was
               exploratory, using a random split with some shared recording
               sources rather than the official evaluation folds.
             </p>

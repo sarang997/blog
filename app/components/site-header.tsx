@@ -6,7 +6,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <a className="wordmark" href={sitePath("/")} aria-label="Sarang Bhatnagar, home">
-          Sarang Bhatnagar
+          Sarang Bhatnagar <span className="location">London, UK</span>
         </a>
         <div className="header-actions">
           <nav aria-label="Primary navigation">

@@ -1,6 +1,5 @@
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
-import { SoundExamples } from "./components/sound-examples";
 import { engineeringWork, projects, socialLinks } from "../lib/site-data";
 import { getAllPosts, formatPostDate } from "../lib/content";
 import { sitePath } from "../lib/site";
@@ -15,17 +14,16 @@ export default function Home() {
         <section className="intro" aria-label="Introduction">
           <img className="portrait" src={sitePath("/sarang.webp")} width="800" height="800" alt="Sarang Bhatnagar" />
           <div className="bio">
-            <h1>My background is in data engineering and statistics.</h1>
+            <h1>I love building scalable systems and training machine learning models.</h1>
             <p>
-              I spent three and a half years at Fliplearn and Knimbus. The part of
-              data engineering I enjoy most is getting pipelines to work at scale.
-              At Knimbus, I built a system that could process up to 140 MB of logs
-              per second from hundreds of servers.
+              I’ve worked as a data engineer on pipelines that process large
+              datasets. I’m also interested in statistical modelling, which I
+              studied during my MSc in Statistics and Data Science at the University of Bath.
             </p>
             <p>
-              I love trying out ideas with Codex and Antigravity. I’ve used them
-              to build apps, backend services and tools for myself, and to train
-              machine learning models.
+              I use Codex and Antigravity to try out ideas for apps, backend services
+              and tools, and to run training experiments. I write here about what
+              I’m building and learning.
             </p>
             <div className="profile-links">
               {socialLinks.map(link => (
@@ -37,32 +35,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sound-study" aria-labelledby="study-title">
-          <div className="study-copy">
-            <p className="index-label">MSc research · University of Bath</p>
-            <h2 id="study-title">Five seconds of birdsong</h2>
-            <p>
-              I got into audio through tabla and recording music at home. For my
-              MSc in Statistics and Data Science, I wanted to see whether a deeper
-              neural network could identify bird calls more accurately.
-            </p>
-            <p>
-              I trained ResNet18 and ResNet50 on spectrograms like these. Each one shows five
-              seconds of sound, with higher frequencies at the top. Look at the
-              repeating pattern in the koel’s call, then compare it with rain.
-            </p>
-            <div className="profile-links">
-              <a href={sitePath("/work/#research")}>Methods and results</a>
-              <a href="https://github.com/sarang997/dissertation">Code and experiments</a>
-            </div>
-          </div>
-          <SoundExamples directory={sitePath("/figures/audio/")} />
-        </section>
-
         <div className="home-columns">
+          <section aria-labelledby="writing-title">
+            <h2 id="writing-title">Writing</h2>
+            {posts.slice(0, 4).map(post => (
+              <a className="entry" key={post.slug} href={sitePath("/writing/" + post.slug + "/")}>
+                <span>{post.title}</span>
+                <small><time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time> · {post.readingTime}</small>
+              </a>
+            ))}
+            <a className="more" href={sitePath("/writing/")}>All writing</a>
+          </section>
           <section id="experience" aria-labelledby="work-title">
             <h2 id="work-title">Selected work</h2>
-            {engineeringWork.map(work => (
+            <a className="entry" href={sitePath("/work/#research")}>
+              <span>Comparing CNNs for audio classification</span>
+              <small>MSc dissertation · University of Bath</small>
+            </a>
+            {engineeringWork.slice(0, 2).map(work => (
               <a className="entry" key={work.slug} href={sitePath("/work/#" + work.slug)}>
                 <span>{work.title}</span>
                 <small>{work.technologies.join(" · ")}</small>
@@ -73,16 +63,6 @@ export default function Home() {
               <small>{projects[0].technologies.join(" · ")}</small>
             </a>
             <a className="more" href={sitePath("/work/")}>All work and projects</a>
-          </section>
-          <section aria-labelledby="writing-title">
-            <h2 id="writing-title">Writing</h2>
-            {posts.slice(0, 4).map(post => (
-              <a className="entry" key={post.slug} href={sitePath("/writing/" + post.slug + "/")}>
-                <span>{post.title}</span>
-                <small><time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time> · {post.readingTime}</small>
-              </a>
-            ))}
-            <a className="more" href={sitePath("/writing/")}>All writing</a>
           </section>
         </div>
 

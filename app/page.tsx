@@ -14,16 +14,15 @@ export default function Home() {
         <section className="intro" aria-label="Introduction">
           <img className="portrait" src={sitePath("/sarang.webp")} width="800" height="800" alt="Sarang Bhatnagar" />
           <div className="bio">
-            <h1>I love building scalable systems and training machine learning models.</h1>
+            <h1>I enjoy building scalable systems, training models and making them run faster.</h1>
             <p>
-              I’ve worked as a data engineer on pipelines that process large
-              datasets. I’m also interested in statistical modelling, which I
-              studied during my MSc in Statistics and Data Science at the University of Bath.
+              I’ve worked as a data engineer on pipelines that process large datasets.
+              I completed my MSc in Statistics and Data Science at the University of Bath.
             </p>
             <p>
-              I use Codex and Antigravity to try out ideas for apps, backend services
-              and tools, and to run training experiments. I write here about what
-              I’m building and learning.
+              I use AI coding tools like Codex and Antigravity almost every day
+              to build apps, write backend services and run training experiments.
+              I write here about what I’m building and learning.
             </p>
             <div className="profile-links">
               {socialLinks.map(link => (
